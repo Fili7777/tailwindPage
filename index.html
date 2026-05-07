@@ -21,16 +21,16 @@
     </style>
   </head>
 
-  <body x-data="{ open: false }">
+  <body x-data="{ open: false }" class="bg-slate-150">
     <nav
-      class="relative flex justify-between items-center px-3 gap-5 font-medium lg:text-lg"
+      class="relative border-b border-slate-200 backdrop-blur h-22 flex justify-between items-center px-3 gap-5 lg:text-lg"
     >
-      <img class="h-22" src="img/logo.png" alt="Logo" />
+      <img class="h-16" src="img/logo.png" alt="Logo" />
 
       <div
         :class="open ? 'flex' : 'hidden'"
         x-cloak
-        class="absolute flex-col z-50 top-full right-2 gap-2 p-5 text-center bg-white rounded-lg shadow-lg border border-gray-300 whitespace-nowrap lg:static lg:border-0 lg:shadow-none lg:flex lg:p-3 lg:flex-row lg:gap-5"
+        class="absolute flex-col z-50 top-full w-full left-0 gap-2 p-5 border-b border-slate-200rounded-lg shadow-lg whitespace-nowrap lg:w-auto lg:static lg:border-0 lg:shadow-none lg:flex lg:p-3 lg:flex-row lg:gap-5"
       >
         <a href="#" class="text-blue-800">HOME</a>
         <a href="#">PRODUCTS</a>
@@ -46,7 +46,7 @@
             Sign Up
           </button>
           <button
-            class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition"
+            class="px-6 py-2 border border-blue-600 text-blue-600 rounded-md hover:bg-gray-200 transition"
           >
             Log In
           </button>
@@ -54,15 +54,15 @@
       </div>
 
       <!-- PULSANTI LOGIN E SING UP DEKSTOP VERSION-->
-      <div class="hidden lg:flex gap-3 lg:gap-4 whitespace-nowrap">
+      <div class="hidden lg:flex gap-4 whitespace-nowrap">
         <button
-          class="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition lg:px-5"
+          class="py-1 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition"
         >
           Sign Up
         </button>
 
         <button
-          class="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition lg:px-5"
+          class="py-1 px-4 border border-blue-600 text-blue-600 hover:bg-gray-200 rounded-md transition"
         >
           Log In
         </button>
