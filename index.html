@@ -4,12 +4,23 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>Landing Page</title>
+
+    <!-- caricamento font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- caricamento tailwind e alpine -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
+
     <style>
       * {
         font-family: "Montserrat", sans-serif;
@@ -23,14 +34,14 @@
 
   <body x-data="{ open: false }" class="bg-slate-150">
     <nav
-      class="relative border-b border-slate-200 backdrop-blur h-22 flex justify-between items-center px-3 gap-5 lg:text-lg"
+      class="relative border-b border-slate-200 shadow-sm backdrop-blur h-22 flex justify-between items-center px-3 gap-7 lg:text-lg"
     >
-      <img class="h-16" src="img/logo.png" alt="Logo" />
+      <img class="h-16 lg:pr-5" src="img/logo.png" alt="Logo" />
 
       <div
         :class="open ? 'flex' : 'hidden'"
         x-cloak
-        class="absolute flex-col z-50 top-full w-full left-0 gap-2 p-5 border-b border-slate-200rounded-lg shadow-lg whitespace-nowrap lg:w-auto lg:static lg:border-0 lg:shadow-none lg:flex lg:p-3 lg:flex-row lg:gap-5"
+        class="absolute flex-col z-20 bg-white top-full w-full left-0 gap-2 p-5 border-b border-slate-200 rounded-lg shadow-md whitespace-nowrap lg:w-auto lg:static lg:border-0 lg:shadow-none lg:flex lg:p-3 lg:flex-row lg:gap-5"
       >
         <a href="#" class="text-blue-800">HOME</a>
         <a href="#">PRODUCTS</a>
@@ -54,7 +65,7 @@
       </div>
 
       <!-- PULSANTI LOGIN E SING UP DEKSTOP VERSION-->
-      <div class="hidden lg:flex gap-4 whitespace-nowrap">
+      <div class="hidden lg:flex gap-4 pr-5 whitespace-nowrap">
         <button
           class="py-1 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition"
         >
@@ -76,7 +87,27 @@
     </nav>
 
     <main>
-      <section></section>
+      <section
+        class="flex flex-col bg-sky-900 font-semibold p-5 sm:p-10 gap-10 text-center items-center"
+      >
+        <div class="flex-col items-center text-white">
+          <p class="pb-8 sm:pb-10 text-2xl sm:text-3xl">
+            START YOUR JOURNEY WITH OUR ACCESSORIES
+          </p>
+          <button
+            class="py-2 sm:py-3 px-3 sm:px-6 bg-white text-sky-950 hover:bg-gray-200 rounded-lg transition"
+          >
+            SHOP NOW
+          </button>
+        </div>
+
+        <img
+          src="img/books.png"
+          alt="Accessories"
+          class="w-full max-w-lg mx-auto h-auto object-contain pb-5"
+        />
+      </section>
+
       <section></section>
     </main>
     <footer></footer>
