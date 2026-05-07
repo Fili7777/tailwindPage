@@ -5,44 +5,74 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>Landing Page</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
     <style>
       * {
         font-family: "Montserrat", sans-serif;
       }
+
+      [x-cloak] {
+        display: none !important;
+      }
     </style>
   </head>
 
-  <body>
+  <body x-data="{ open: false }">
     <nav
-      class="flex justify-around gap-5 items-center font-medium lg:text-xl xl:text-2xl"
+      class="relative flex justify-between items-center px-3 gap-5 font-medium lg:text-lg"
     >
-      <img class="h-22 lg:h-24 xl:h-28" src="img/logo.png" alt="Logo" />
+      <img class="h-22" src="img/logo.png" alt="Logo" />
 
-      <div class="hidden lg:flex gap-4 xl:gap-8 whitespace-nowrap">
+      <div
+        :class="open ? 'flex' : 'hidden'"
+        x-cloak
+        class="absolute flex-col z-50 top-full right-2 gap-2 p-5 text-center bg-white rounded-lg shadow-lg border border-gray-300 whitespace-nowrap lg:static lg:border-0 lg:shadow-none lg:flex lg:p-3 lg:flex-row lg:gap-5"
+      >
         <a href="#" class="text-blue-800">HOME</a>
         <a href="#">PRODUCTS</a>
         <a href="#">BEST DEALS</a>
         <a href="#">OFFERS</a>
         <a href="#">ABOUT US</a>
         <a href="#">CONTACT</a>
+
+        <div class="flex flex-col gap-2 pt-2 lg:hidden">
+          <button
+            class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition"
+          >
+            Sign Up
+          </button>
+          <button
+            class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition"
+          >
+            Log In
+          </button>
+        </div>
       </div>
 
-      <div class="flex gap-3 lg:gap-6 xl:gap-10 whitespace-nowrap">
+      <!-- PULSANTI LOGIN E SING UP DEKSTOP VERSION-->
+      <div class="hidden lg:flex gap-3 lg:gap-4 whitespace-nowrap">
         <button
-          class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition lg:px-8 xl:px-10"
+          class="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition lg:px-5"
         >
           Sign Up
         </button>
 
         <button
-          class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition lg:px-8 xl:px-10"
+          class="px-5 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-800 transition lg:px-5"
         >
           Log In
         </button>
       </div>
+
+      <!-- PULSANTE HAMBURGER -->
+      <button @click="open = !open" class="text-3xl p-2 lg:hidden">
+        <span x-show="!open">☰</span>
+        <span x-show="open">✕</span>
+      </button>
     </nav>
 
     <main>
